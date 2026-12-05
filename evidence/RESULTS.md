@@ -1,4 +1,4 @@
-# PQC Migration Harness — recorded validation
+# PQC Migration — recorded validation
 
 **TLS and inventory suite** — 8 tests passed. The strict and transition policy gates both passed actual libssl TLS handshakes on OpenSSL 3.5.9. The unmodified baseline failed the strict gate as expected.
 

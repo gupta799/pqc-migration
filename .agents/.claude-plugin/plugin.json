@@ -1,0 +1,20 @@
+{
+  "name": "pqc-migration",
+  "version": "0.2.0",
+  "description": "Inventory cryptographic dependencies, trace application callers with VVAH, and validate hybrid TLS migration with measured OpenSSL handshakes.",
+  "author": {
+    "name": "Jaiydev Gupta",
+    "url": "https://github.com/gupta799"
+  },
+  "homepage": "https://github.com/gupta799/pqc-migration",
+  "repository": "https://github.com/gupta799/pqc-migration",
+  "keywords": [
+    "post-quantum cryptography",
+    "TLS",
+    "crypto-agility",
+    "VVAH"
+  ],
+  "displayName": "PQC Migration",
+  "icon": "./assets/icon.png",
+  "license": "Apache-2.0"
+}

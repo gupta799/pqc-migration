@@ -1,0 +1,21 @@
+test_classifies_source_config_and_metadata_without_excerpts (test_migration.Inventory.test_classifies_source_config_and_metadata_without_excerpts) ... ok
+test_git_scope_honors_ignore_rules_and_includes_tracked_and_new_files (test_migration.Inventory.test_git_scope_honors_ignore_rules_and_includes_tracked_and_new_files) ... ok
+test_before_after_and_rollback_runtime_gate (test_migration.Migration.test_before_after_and_rollback_runtime_gate) ... ok
+test_plan_readonly_apply_preserves_other_profiles_and_is_idempotent (test_migration.Migration.test_plan_readonly_apply_preserves_other_profiles_and_is_idempotent) ... ok
+test_transition_does_not_accept_classical_share_from_hybrid_capable_peer (test_migration.Migration.test_transition_does_not_accept_classical_share_from_hybrid_capable_peer) ... ok
+test_transition_permits_only_intended_fallback_and_fails_strict_gate (test_migration.Migration.test_transition_permits_only_intended_fallback_and_fails_strict_gate) ... ok
+test_unsupported_configs_fail_closed (test_migration.Migration.test_unsupported_configs_fail_closed) ... ok
+test_verifier_checks_loaded_minimum_protocol (test_migration.Migration.test_verifier_checks_loaded_minimum_protocol) ... ok
+test_candidate_limit_is_explicit (test_native_vvah_pqc.PqcEnricherTest.test_candidate_limit_is_explicit) ... ok
+test_configuration_and_key_metadata_have_no_callable (test_native_vvah_pqc.PqcEnricherTest.test_configuration_and_key_metadata_have_no_callable) ... ok
+test_empty_selection_round_trips (test_native_vvah_pqc.PqcEnricherTest.test_empty_selection_round_trips) ... ok
+test_persisted_native_finding_and_graph_caller (test_native_vvah_pqc.PqcEnricherTest.test_persisted_native_finding_and_graph_caller) ... ok
+test_both_marketplaces_resolve_to_the_canonical_skill (test_packaging.PluginPackaging.test_both_marketplaces_resolve_to_the_canonical_skill) ... ok
+test_upload_zip_runs_inventory_after_extraction (test_packaging.PluginPackaging.test_upload_zip_runs_inventory_after_extraction) ... ok
+test_inventory_finding_to_payment_entry_point (test_vvah_callers.VvahIntegration.test_inventory_finding_to_payment_entry_point) ... ok
+test_module_level_import_has_no_enclosing_callable (test_vvah_callers.VvahIntegration.test_module_level_import_has_no_enclosing_callable) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 18.774s
+
+OK

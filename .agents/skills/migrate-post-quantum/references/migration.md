@@ -31,7 +31,7 @@ Use an existing VVAH 1.6 installation, or install the reviewed upstream revision
 python3 -m pip install 'git+https://github.com/visa/visa-vulnerability-agentic-harness.git@2b4248bd0c91764b0f47ee9dd2f8d985e6ae04e5'
 ~~~
 
-The optional integration test uses the actual VVAH SDK, its pinned Tree-sitter packages, and embedded ArcadeDB. From the harness repository root, run `python3 -m unittest discover -s tests -p test_vvah_callers.py -v` with that environment. Inventory, migration and handshake verification can also run independently of the graph.
+The optional integration test uses the actual VVAH SDK, its pinned Tree-sitter packages, and embedded ArcadeDB. From the repository root, run `python3 -m unittest discover -s tests -p test_vvah_callers.py -v` with that environment. Inventory, migration and handshake verification can also run independently of the graph.
 
 ## Transition policy
 

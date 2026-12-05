@@ -1,0 +1,2588 @@
+{
+  "schema_version": 1,
+  "scope": "git",
+  "coverage": {
+    "candidates": 90,
+    "excluded_directories": 0,
+    "metadata_only": 7,
+    "scanned": 58,
+    "skipped_extension": 25
+  },
+  "findings": [
+    {
+      "path": "jwt/algorithms.py",
+      "line": 4,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 25,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 26,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 27,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 28,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 29,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 31,
+      "rule": "transport_group",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 40,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 40,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 44,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 44,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 48,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 48,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 58,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 90,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 91,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 92,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 93,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 95,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 97,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 98,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 99,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 100,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 101,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 111,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 112,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 113,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 119,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 119,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 120,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 120,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 121,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 121,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 122,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 122,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 123,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 124,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 124,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 125,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 126,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 127,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 129,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 129,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 130,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 130,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 131,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 131,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 132,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 244,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 248,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 249,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 250,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 260,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 261,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 303,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 308,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 311,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 322,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 323,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 324,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 339,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 374,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 391,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 416,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 417,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 423,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 432,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 489,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 492,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 493,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 494,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 512,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 524,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 530,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 546,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 572,
+      "rule": "transport_group",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 633,
+      "rule": "transport_group",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 713,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 739,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 748,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 761,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 763,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 766,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 802,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 827,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 858,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 867,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/algorithms.py",
+      "line": 871,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/api_jwk.py",
+      "line": 35,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/api_jwk.py",
+      "line": 37,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/api_jwk.py",
+      "line": 39,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/api_jwk.py",
+      "line": 44,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/api_jwk.py",
+      "line": 45,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/api_jwk.py",
+      "line": 51,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/api_jwk.py",
+      "line": 52,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/api_jws.py",
+      "line": 94,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/api_jws.py",
+      "line": 263,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/jwks_client.py",
+      "line": 4,
+      "rule": "transport_policy",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/jwks_client.py",
+      "line": 24,
+      "rule": "transport_policy",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/utils.py",
+      "line": 7,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/utils.py",
+      "line": 8,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/utils.py",
+      "line": 105,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/utils.py",
+      "line": 106,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/utils.py",
+      "line": 113,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/utils.py",
+      "line": 132,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/utils.py",
+      "line": 133,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/utils.py",
+      "line": 135,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/utils.py",
+      "line": 136,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "jwt/utils.py",
+      "line": 137,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "pyproject.toml",
+      "line": 9,
+      "rule": "crypto_dependency",
+      "status": "candidate"
+    },
+    {
+      "path": "pyproject.toml",
+      "line": 46,
+      "rule": "crypto_dependency",
+      "status": "candidate"
+    },
+    {
+      "path": "pyproject.toml",
+      "line": 50,
+      "rule": "crypto_dependency",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/keys/__init__.py",
+      "line": 8,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/keys/jwk_keyset_only_unknown_alg.json",
+      "line": 1,
+      "rule": "public_key_encryption",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/keys/jwk_keyset_only_unknown_alg.json",
+      "line": 1,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/keys/jwk_keyset_with_unknown_alg.json",
+      "line": 1,
+      "rule": "public_key_encryption",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/keys/jwk_keyset_with_unknown_alg.json",
+      "line": 1,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/keys/jwk_okp_key_Ed25519.json",
+      "line": 3,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/keys/jwk_okp_key_Ed448.json",
+      "line": 4,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/keys/jwk_okp_key_Ed448.json",
+      "line": 8,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/keys/jwk_okp_pub_Ed25519.json",
+      "line": 3,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/keys/jwk_okp_pub_Ed448.json",
+      "line": 4,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/keys/jwk_okp_pub_Ed448.json",
+      "line": 7,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/keys/jwk_rsa_key.json",
+      "line": 2,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/keys/jwk_rsa_pub.json",
+      "line": 2,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/keys/testkey2_rsa.pub.pem",
+      "line": null,
+      "rule": "key_or_cert_path",
+      "status": "metadata_only"
+    },
+    {
+      "path": "tests/keys/testkey_ec.pub",
+      "line": null,
+      "rule": "key_or_cert_path",
+      "status": "metadata_only"
+    },
+    {
+      "path": "tests/keys/testkey_ec_ssh.pub",
+      "line": null,
+      "rule": "key_or_cert_path",
+      "status": "metadata_only"
+    },
+    {
+      "path": "tests/keys/testkey_ed25519.pub",
+      "line": null,
+      "rule": "key_or_cert_path",
+      "status": "metadata_only"
+    },
+    {
+      "path": "tests/keys/testkey_pkcs1.pub.pem",
+      "line": null,
+      "rule": "key_or_cert_path",
+      "status": "metadata_only"
+    },
+    {
+      "path": "tests/keys/testkey_rsa.cer",
+      "line": null,
+      "rule": "key_or_cert_path",
+      "status": "metadata_only"
+    },
+    {
+      "path": "tests/keys/testkey_rsa.pub",
+      "line": null,
+      "rule": "key_or_cert_path",
+      "status": "metadata_only"
+    },
+    {
+      "path": "tests/test_advisory.py",
+      "line": 14,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_advisory.py",
+      "line": 23,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_advisory.py",
+      "line": 57,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_advisory.py",
+      "line": 64,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_advisory.py",
+      "line": 108,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_advisory.py",
+      "line": 115,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 15,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 19,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 19,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 23,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 23,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 27,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 27,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 55,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 64,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 79,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 86,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 96,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 105,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 112,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 120,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 127,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 134,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 141,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 148,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 172,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 173,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 174,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 175,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 191,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 218,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 252,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 266,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 277,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 299,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 321,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 330,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 331,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 332,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 333,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 358,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 368,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 381,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 395,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 405,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 416,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 427,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 451,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 462,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 470,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 475,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 488,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 503,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 515,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 563,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 570,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 578,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 585,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 592,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 599,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 620,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 634,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 646,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 662,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 692,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 707,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 716,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 738,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 747,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 769,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 778,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 797,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 942,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 1052,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 1099,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 1107,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_algorithms.py",
+      "line": 1113,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 23,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 32,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 38,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 44,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 53,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 59,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 70,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 72,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 73,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 80,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 82,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 84,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 85,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 96,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 97,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 108,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 109,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 120,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 121,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 132,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 144,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 157,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 169,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 217,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 223,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 229,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 238,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 245,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 251,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 260,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 267,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 273,
+      "rule": "symmetric_or_hash",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 282,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwk.py",
+      "line": 327,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 21,
+      "rule": "provider_or_managed",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 195,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 196,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 205,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 206,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 352,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 378,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 475,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 603,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 604,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 605,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 633,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 634,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 635,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 636,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 637,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 638,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 641,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 642,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 643,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 644,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 645,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 646,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 651,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 653,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 654,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 682,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 684,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 685,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 687,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 689,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jws.py",
+      "line": 690,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 47,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 79,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 94,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 107,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 121,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 135,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 154,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 170,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 189,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 208,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 221,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 226,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 229,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 234,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 235,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 247,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 256,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 267,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 268,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 297,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 297,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 321,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 321,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 328,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 331,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 336,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 339,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 344,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 346,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 356,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 358,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 368,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 372,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 380,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 385,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 388,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 391,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 395,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 396,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 400,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 401,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 410,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 412,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 416,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 418,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 427,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 428,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 433,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 436,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 440,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 442,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 450,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 453,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 460,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 463,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 472,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 475,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 479,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 482,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 488,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 491,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 498,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 499,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 504,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 505,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 512,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 515,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 522,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 525,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 529,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 530,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 542,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 543,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 555,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 558,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 572,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 575,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 589,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 592,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 607,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 619,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 620,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 632,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 633,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 650,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 652,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 653,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 660,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 662,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 670,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 680,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 682,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 688,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 695,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 698,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 707,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 709,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 713,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 718,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 723,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 731,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 732,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 737,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 740,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 746,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 756,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 759,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 769,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 780,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 783,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 795,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 806,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 811,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 822,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 824,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 839,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 840,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 846,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 848,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 854,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 857,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 866,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 869,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 876,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 878,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 887,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 890,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 899,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 901,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 911,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 912,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 919,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 922,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 930,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 932,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 942,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_api_jwt.py",
+      "line": 945,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_jwks_client.py",
+      "line": 20,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_jwks_client.py",
+      "line": 21,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_jwks_client.py",
+      "line": 37,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_jwks_client.py",
+      "line": 38,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_jwks_client.py",
+      "line": 160,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_jwks_client.py",
+      "line": 204,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_jwks_client.py",
+      "line": 207,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_jwks_client.py",
+      "line": 351,
+      "rule": "transport_policy",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_jwt.py",
+      "line": 8,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_jwt.py",
+      "line": 9,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_jwt.py",
+      "line": 16,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_jwt.py",
+      "line": 17,
+      "rule": "pki_or_jwt",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_utils.py",
+      "line": 48,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_utils.py",
+      "line": 49,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_utils.py",
+      "line": 51,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_utils.py",
+      "line": 52,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    },
+    {
+      "path": "tests/test_utils.py",
+      "line": 53,
+      "rule": "signature_or_key",
+      "status": "candidate"
+    }
+  ],
+  "claim": "heuristic static candidates only; runtime coverage unknown"
+}
