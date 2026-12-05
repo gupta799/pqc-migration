@@ -2,6 +2,8 @@
 
 A portable skill for finding where software and AWS infrastructure depend on classical cryptography, and choosing a post-quantum migration you can actually test.
 
+![PQC Migration workflow for Claude Code, Codex, and VVAH, from scanning code and AWS infrastructure to verifying a change](docs/media/flow.svg)
+
 Imagine you own a release pipeline. Terraform tells you the container-signing key is RSA. Before you replace it, you need to know who signs each image, which systems verify it, and whether older releases will still pass verification. The skill starts at the key declaration and follows that dependency to a concrete rollout question. It takes the same approach to TLS listeners and the clients that connect to them.
 
 ## What it found
@@ -13,7 +15,7 @@ Imagine you own a release pipeline. Terraform tells you the container-signing ke
 
 [![Two AWS repository scans in a terminal](docs/media/aws-iac-preview.gif)](https://raw.githubusercontent.com/gupta799/pqc-migration/main/docs/media/aws-iac.mp4)
 
-[Watch the 13-second demo](https://raw.githubusercontent.com/gupta799/pqc-migration/main/docs/media/aws-iac.mp4) · [View the animated workflow](docs/media/flow.svg)
+[Watch the 13-second demo](https://raw.githubusercontent.com/gupta799/pqc-migration/main/docs/media/aws-iac.mp4)
 
 ## Use the skill
 
@@ -36,9 +38,5 @@ skill=~/.agents/skills/migrate-post-quantum
 python -m pip install -r "$skill/scripts/requirements-iac.txt"
 python "$skill/scripts/inventory.py" /path/to/repo --require-aws-iac
 ~~~
-
-## Where VVAH fits
-
-The skill runs on its own. When VVAH is available, it adds a local code graph. In PyJWT, VVAH linked an RS256 registry entry to its enclosing function and followed incoming calls to the `PyJWK` and `PyJWS` constructors. Those are two concrete places to test a signing change. In CloudFormation, it records the listener’s resource name, property and source line. [VVAH instructions](references/vvah.md) · [PyJWT registry](https://github.com/jpadilla/pyjwt/blob/3ebbb22f30f2b1b41727b269a08b427e9a85d6bb/jwt/algorithms.py#L119)
 
 Created by [Jaiydev Gupta](https://github.com/gupta799). [Apache 2.0](LICENSE)
