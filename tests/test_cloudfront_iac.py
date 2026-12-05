@@ -5,9 +5,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPTS = Path(__file__).resolve().parents[1] / ".agents/skills/migrate-post-quantum/scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
-from cloudfront_iac import classify_cloudfront
+from aws_iac import classify_cloudfront
 from inventory import inventory
 
 

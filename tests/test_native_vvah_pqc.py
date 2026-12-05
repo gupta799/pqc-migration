@@ -7,13 +7,28 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPT = (Path(__file__).resolve().parents[1] / ".agents/skills/migrate-post-quantum/scripts/vvah_pqc.py")
+SCRIPT = (Path(__file__).resolve().parents[1] / "scripts/vvah_pqc.py")
 SOURCE = """def sign_receipt(receipt):
     algorithm = "RS256"
     return receipt, algorithm
 
 def bill_customer(receipt):
     return sign_receipt(receipt)
+"""
+
+TRANSPORT = """from ssl import SSLContext, PROTOCOL_TLS_CLIENT
+
+
+def configure_transport():
+    return SSLContext(PROTOCOL_TLS_CLIENT)
+
+
+def open_gateway():
+    return configure_transport()
+
+
+def submit_payment():
+    return open_gateway()
 """
 
 
@@ -79,6 +94,22 @@ class PqcEnricherTest(unittest.TestCase):
             self.assertEqual(row["aws_iac"]["classification"], "classical_asymmetric")
             self.assertEqual(row["aws_iac"]["key_usage"], "SIGN_VERIFY")
             self.assertNotIn("caller_paths", row)
+
+    def test_transport_trace_reaches_payment_entry_point(self):
+        (self.repo / "payments.py").write_text(TRANSPORT)
+        report = self.run_plugin("--file", "payments.py", "--line", "5", "--trace")
+        finding, = report["findings"]
+        self.assertEqual(finding["rule"], "transport_policy")
+        self.assertEqual(finding["owner"]["symbol"], "configure_transport")
+        chains = [[(node["symbol"], node["line"]) for node in path] for path in finding["caller_paths"]]
+        self.assertIn([("submit_payment", 12), ("open_gateway", 8), ("configure_transport", 4)], chains)
+
+    def test_module_level_import_has_no_enclosing_callable(self):
+        (self.repo / "payments.py").write_text(TRANSPORT)
+        report = self.run_plugin("--file", "payments.py", "--line", "1", "--trace")
+        finding, = report["findings"]
+        self.assertEqual(finding["ownership"], "no_enclosing_callable")
+        self.assertNotIn("caller_paths", finding)
 
     def test_candidate_limit_is_explicit(self):
         report = self.run_plugin("--max-findings", "1")

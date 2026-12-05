@@ -63,6 +63,51 @@ def candidates(root):
     return "walk", sorted(files), excluded
 
 
+def read_candidate(path):
+    """Return the coverage category and UTF-8 text for eligible regular files."""
+    try:
+        if path.resolve() != path:
+            return "skipped_symlink", None
+        meta = path.lstat()
+        if not stat.S_ISREG(meta.st_mode):
+            return "skipped_nonregular", None
+        if path.suffix.lower() in METADATA:
+            return "metadata_only", None
+        name = path.name.lower()
+        if path.suffix.lower() not in TEXT and name not in NAMES and not name.startswith("dockerfile."):
+            return "skipped_extension", None
+        if meta.st_size > LIMIT:
+            return "skipped_size", None
+
+        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+        with os.fdopen(os.open(path, flags), "rb") as source:
+            if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
+                return "skipped_nonregular", None
+            raw = source.read(LIMIT + 1)
+        if len(raw) > LIMIT:
+            return "skipped_size", None
+        if b"\0" in raw:
+            return "skipped_binary_or_encoding", None
+        return "scanned", raw.decode("utf-8-sig")
+    except UnicodeError:
+        return "skipped_binary_or_encoding", None
+    except (OSError, RuntimeError):
+        return "skipped_missing_or_unreadable", None
+
+
+def lexical_findings(relative, content):
+    name = Path(relative).name.lower()
+    is_manifest = name in MANIFESTS or name.startswith(("requirements", "constraints"))
+    for line_no, line in enumerate(content.splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith(("#", "//", "/*", "*", ";", "<!--")):
+            continue
+        if is_manifest and DEPENDENCY.search(line):
+            yield {"path": relative, "line": line_no, "rule": "crypto_dependency", "status": "candidate"}
+        for rule, pattern in RULES.items():
+            if pattern.search(line):
+                yield {"path": relative, "line": line_no, "rule": rule, "status": "candidate"}
+
+
 def inventory(root):
     root = Path(root).resolve(strict=True)
     if not root.is_dir():
@@ -72,46 +117,13 @@ def inventory(root):
     rows = []
     iac_gaps = []
     for relative in files:
-        path = root / relative
-        ext, name = path.suffix.lower(), path.name.lower()
-        try:
-            if path.resolve() != path:
-                covered["skipped_symlink"] += 1
-                continue
-            meta = path.lstat()
-            if not stat.S_ISREG(meta.st_mode):
-                covered["skipped_nonregular"] += 1
-                continue
-            if ext in METADATA:
-                rows.append({"path": relative, "line": None, "rule": "key_or_cert_path", "status": "metadata_only"})
-                covered["metadata_only"] += 1
-                continue
-            if ext not in TEXT and name not in NAMES and not name.startswith("dockerfile."):
-                covered["skipped_extension"] += 1
-                continue
-            if meta.st_size > LIMIT:
-                covered["skipped_size"] += 1
-                continue
-            fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
-            with os.fdopen(fd, "rb") as source:
-                if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
-                    covered["skipped_nonregular"] += 1
-                    continue
-                raw = source.read(LIMIT + 1)
-            if len(raw) > LIMIT:
-                covered["skipped_size"] += 1
-                continue
-            if b"\0" in raw:
-                covered["skipped_binary_or_encoding"] += 1
-                continue
-            content = raw.decode("utf-8-sig")
-        except UnicodeError:
-            covered["skipped_binary_or_encoding"] += 1
+        category, content = read_candidate(root / relative)
+        covered[category] += 1
+        if category == "metadata_only":
+            rows.append({"path": relative, "line": None, "rule": "key_or_cert_path", "status": category})
+        if content is None:
             continue
-        except (OSError, RuntimeError):
-            covered["skipped_missing_or_unreadable"] += 1
-            continue
-        covered["scanned"] += 1
+
         for family, scan in (("aws_iac", scan_aws_iac), ("k8s_ingress", scan_k8s_ingress)):
             findings, status = scan(relative, content)
             if status:
@@ -119,15 +131,7 @@ def inventory(root):
                 rows.extend(findings)
                 if status != "parsed":
                     iac_gaps.append({"path": relative, "scanner": family, "reason": status})
-        is_manifest = name in MANIFESTS or name.startswith(("requirements", "constraints"))
-        for line_no, line in enumerate(content.splitlines(), 1):
-            if not line.strip() or line.lstrip().startswith(("#", "//", "/*", "*", ";", "<!--")):
-                continue
-            if is_manifest and DEPENDENCY.search(line):
-                rows.append({"path": relative, "line": line_no, "rule": "crypto_dependency", "status": "candidate"})
-            for rule, pattern in RULES.items():
-                if pattern.search(line):
-                    rows.append({"path": relative, "line": line_no, "rule": rule, "status": "candidate"})
+        rows.extend(lexical_findings(relative, content))
     return {"schema_version": 1, "scope": scope, "coverage": dict(sorted(covered.items())),
             "aws_iac_gaps": iac_gaps, "findings": rows, "claim": "heuristic static candidates only; runtime coverage unknown"}
 

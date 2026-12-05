@@ -38,6 +38,28 @@ SYMMETRIC_KEYS = set("SYMMETRIC_DEFAULT HMAC_224 HMAC_256 HMAC_384 HMAC_512".spl
 KEY_USAGES = set("SIGN_VERIFY ENCRYPT_DECRYPT KEY_AGREEMENT GENERATE_VERIFY_MAC ENCAPSULATE_DECAPSULATE".split())
 
 
+# CloudFormation AWS::CloudFront::Distribution ViewerCertificate / MinimumProtocolVersion.
+# A viewer security policy sets a protocol floor and ciphers. It does not record
+# the protocol or key exchange actually negotiated for any connection.
+VIEWER_POLICIES = frozenset({
+    "SSLv3", "TLSv1", "TLSv1_2016", "TLSv1.1_2016", "TLSv1.2_2018",
+    "TLSv1.2_2019", "TLSv1.2_2021", "TLSv1.2_2025", "TLSv1.3_2025",
+})
+
+
+def classify_cloudfront(field, literal):
+    """Return the classification and an allowlisted public policy identifier."""
+    if field in {"acm_certificate_arn", "iam_certificate_id"}:
+        return "certificate_reference", None
+    if field != "minimum_protocol_version":
+        raise ValueError("unsupported CloudFront viewer certificate field")
+    if not isinstance(literal, str):
+        return "unresolved", None
+    if literal in VIEWER_POLICIES:
+        return "protocol_floor_only", literal
+    return "unclassified_policy", None
+
+
 def classify_elb_policy(value):
     if value in CLASSICAL_POLICIES:
         return "classical_policy", value
@@ -136,8 +158,6 @@ def _findings(path, kind, resource, line, fields):
         if cert := one("certificate"):
             add("certificate", "aws_elb_certificate", cert, "certificate_reference")
     elif kind in CLOUDFRONT:
-        from cloudfront_iac import classify_cloudfront
-
         # The CloudFront default certificate makes AWS select the viewer policy,
         # even when the resource also declares a custom minimum.
         default = one("default_certificate")

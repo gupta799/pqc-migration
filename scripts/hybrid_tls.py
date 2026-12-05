@@ -30,12 +30,10 @@ def parse(raw, selected):
     data, current = {"": {}}, ""
     for i, line in enumerate(lines):
         line = line.rstrip("\r\n")
-        if not line.strip() or line.lstrip().startswith("#"):
-            if line.rstrip().endswith("\\"):
-                raise ValueError(f"continuation at line {i+1}")
-            continue
         if line.rstrip().endswith("\\"):
             raise ValueError(f"continuation at line {i+1}")
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
         header = SECTION.fullmatch(line)
         if header:
             current = header[1]
@@ -109,11 +107,6 @@ def ssl_environment(config):
     return dict(local_tool_environment(), OPENSSL_CONF=str(config), OPENSSL_CONF_INCLUDE="")
 
 
-def openssl(args, env, **kwargs):
-    return subprocess.run(["openssl", *args], env=env, stdout=subprocess.PIPE,
-                          stderr=subprocess.STDOUT, timeout=10, text=True, **kwargs)
-
-
 def verify(raw, profile, mode):
     parse(raw, profile)
     evidence = {"scope": "OpenSSL in-memory TLS handshakes with the exact named profile, not deployed transport or PQ PKI",
@@ -136,9 +129,12 @@ def verify(raw, profile, mode):
         config.write_bytes(raw)
         neutral.write_text("")
         cert, key = (str(work / item) for item in ["cert.pem", "key.pem"])
-        generated = openssl(["req", "-x509", "-newkey", "rsa:2048", "-noenc", "-days", "1",
-                             "-subj", "/CN=pqc.test", "-addext", "subjectAltName=DNS:pqc.test",
-                             "-keyout", key, "-out", cert], ssl_environment(neutral))
+        generated = subprocess.run(
+            ["openssl", "req", "-x509", "-newkey", "rsa:2048", "-noenc", "-days", "1",
+             "-subj", "/CN=pqc.test", "-addext", "subjectAltName=DNS:pqc.test",
+             "-keyout", key, "-out", cert],
+            env=ssl_environment(neutral), capture_output=True, timeout=10,
+        )
         if generated.returncode:
             raise RuntimeError("could not create ephemeral RSA test certificate")
         evidence["test_certificate_public_key"] = "RSA-2048 (classical)"

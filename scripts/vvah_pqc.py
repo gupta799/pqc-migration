@@ -9,7 +9,6 @@ from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
 
 from inventory import inventory
-from vvah_callers import location
 
 
 PLUGIN_NAME = "pqc-migration"
@@ -24,6 +23,11 @@ ORDER BY path, line, rule, id"""
 OWNERS_QUERY = """MATCH (s)-[:HAS_PQC_FINDING]->(f:PqcFinding)
 RETURN f.id AS finding, s.id AS symbol_id, s.name AS symbol,
        s.filePath AS file, s.startLine AS first"""
+
+
+def location(entity):
+    return {"symbol": entity.name, "file": entity.file_path,
+            "line": entity.start_line + 1 if entity.start_line is not None else None}
 
 
 class PqcInventoryEnricher:
@@ -126,6 +130,7 @@ def read_findings(graph, expected, trace, depth):
             if symbol not in paths:
                 impact = graph.impact(symbol, "upstream", limits=ImpactLimits(max_depth=depth),
                                       relationship_types=("CALLS",))
+                # VVAH returns callee to caller. Show paths from entry point to finding.
                 paths[symbol] = [[location(n) for n in reversed(p.nodes)] for p in impact.paths]
             row["caller_paths"] = paths[symbol]
     return rows

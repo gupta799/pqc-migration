@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPTS = Path(__file__).resolve().parents[1] / ".agents/skills/migrate-post-quantum/scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 HAS_HCL = importlib.util.find_spec("tree_sitter_hcl") and importlib.util.find_spec("tree_sitter")
 HAS_YAML = importlib.util.find_spec("yaml")
 

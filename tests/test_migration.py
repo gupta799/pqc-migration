@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / ".agents/skills/migrate-post-quantum/scripts"
+SCRIPTS = ROOT / "scripts"
 FIXTURE = ROOT / "examples/service.cnf"
 
 

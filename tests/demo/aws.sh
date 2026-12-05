@@ -16,7 +16,7 @@ esac
 
 sources=${2:?Supply the directory containing both pinned checkouts}
 repo="$sources/${project##*/}"
-script_dir=$(cd "$(dirname "$0")/../../.agents/skills/migrate-post-quantum/scripts" && pwd)
+script_dir=$(cd "$(dirname "$0")/../../scripts" && pwd)
 if [[ "$(git -C "$repo" rev-parse HEAD)" != "$revision" ||
       -n "$(git -C "$repo" status --porcelain --untracked-files=all)" ]]; then
   echo "Use a clean checkout of $project at $revision" >&2

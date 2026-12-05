@@ -1,8 +1,0 @@
---- before/service.cnf
-+++ after/service.cnf
-@@ -8,4 +8,4 @@
- 
- [service_tls]
- MinProtocol = TLSv1.3
--Groups = X25519
-+Groups = X25519MLKEM768
