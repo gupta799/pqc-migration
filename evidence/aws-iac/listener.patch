@@ -1,0 +1,11 @@
+--- a/fargate/cluster.yaml
++++ b/fargate/cluster.yaml
+@@ -277,7 +277,7 @@
+       LoadBalancerArn: !Ref LoadBalancer
+       Port: 443
+       Protocol: HTTPS
+-      SslPolicy: 'ELBSecurityPolicy-FS-1-2-Res-2019-08'
++      SslPolicy: 'ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09'
+ Outputs:
+   TemplateID:
+     Description: 'cloudonaut.io template id.'

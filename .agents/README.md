@@ -1,13 +1,7 @@
 # PQC Migration
 
-Find cryptographic dependencies in a local repository, use VVAH to identify which entry points depend on them, and verify a proposed TLS change with real OpenSSL handshakes.
+Inventory cryptography in source and AWS infrastructure, trace affected application callers with VVAH, and verify changes to repository-owned TLS profiles with real OpenSSL handshakes.
 
-Invoke the `migrate-post-quantum` skill and give it the path to the repository you want to inspect. Python 3.10+ is sufficient for the core inventory. The handshake checks use OpenSSL 3.5+ and its shared library. The optional VVAH adapter uses a Python environment with VVAH 1.6 and its graph dependencies.
+Give Claude Code or Codex the `migrate-post-quantum` skill and a local checkout. Follow the project quick start to install the optional infrastructure parsers. Python 3.10+ runs the core inventory, OpenSSL 3.5+ runs TLS verification, and VVAH 1.6 with its graph dependencies enables caller tracing.
 
-[Installation and examples](https://github.com/gupta799/pqc-migration) · [Source and support](https://github.com/gupta799/pqc-migration/issues)
-
-Install from the project marketplace in Claude Code:
-
-~~~text
-/plugin install pqc-migration --marketplace gupta799/pqc-migration
-~~~
+[Quick start, public repository findings, and terminal recording](https://github.com/gupta799/pqc-migration) · [Source and support](https://github.com/gupta799/pqc-migration/issues)

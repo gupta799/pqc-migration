@@ -1,0 +1,315 @@
+{
+  "repository": "widdix/aws-cf-templates",
+  "revision": "25d193a7bfba38e5e3a79bf980b4fc6de39684ae",
+  "scope": "Full clean checkout; eligible files covered by the local inventory",
+  "coverage": {
+    "aws_iac_parsed": 19,
+    "candidates": 197,
+    "excluded_directories": 0,
+    "scanned": 130,
+    "skipped_extension": 67
+  },
+  "aws_iac_gaps": [],
+  "total_inventory_rows": 32,
+  "aws_iac_rows": 24,
+  "findings": [
+    {
+      "path": "ecs/cluster-cost-optimized.yaml",
+      "line": 574,
+      "rule": "aws_elb_tls_policy",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+        "resource": "HttpsListener",
+        "property": "SslPolicy",
+        "classification": "classical_policy",
+        "value": "ELBSecurityPolicy-FS-1-2-Res-2019-08"
+      }
+    },
+    {
+      "path": "ecs/cluster-cost-optimized.yaml",
+      "line": 566,
+      "rule": "aws_elb_certificate",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+        "resource": "HttpsListener",
+        "property": "Certificates",
+        "classification": "certificate_reference"
+      }
+    },
+    {
+      "path": "ecs/cluster.yaml",
+      "line": 632,
+      "rule": "aws_elb_tls_policy",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+        "resource": "HttpsListener",
+        "property": "SslPolicy",
+        "classification": "classical_policy",
+        "value": "ELBSecurityPolicy-FS-1-2-Res-2019-08"
+      }
+    },
+    {
+      "path": "ecs/cluster.yaml",
+      "line": 624,
+      "rule": "aws_elb_certificate",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+        "resource": "HttpsListener",
+        "property": "Certificates",
+        "classification": "certificate_reference"
+      }
+    },
+    {
+      "path": "ecs/service-dedicated-alb.yaml",
+      "line": 415,
+      "rule": "aws_elb_tls_policy",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+        "resource": "HttpsListener",
+        "property": "SslPolicy",
+        "classification": "classical_policy",
+        "value": "ELBSecurityPolicy-FS-1-2-Res-2019-08"
+      }
+    },
+    {
+      "path": "ecs/service-dedicated-alb.yaml",
+      "line": 407,
+      "rule": "aws_elb_certificate",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+        "resource": "HttpsListener",
+        "property": "Certificates",
+        "classification": "certificate_reference"
+      }
+    },
+    {
+      "path": "fargate/cluster.yaml",
+      "line": 280,
+      "rule": "aws_elb_tls_policy",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+        "resource": "HttpsListener",
+        "property": "SslPolicy",
+        "classification": "classical_policy",
+        "value": "ELBSecurityPolicy-FS-1-2-Res-2019-08"
+      }
+    },
+    {
+      "path": "fargate/cluster.yaml",
+      "line": 269,
+      "rule": "aws_elb_certificate",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+        "resource": "HttpsListener",
+        "property": "Certificates",
+        "classification": "certificate_reference"
+      }
+    },
+    {
+      "path": "fargate/service-dedicated-alb.yaml",
+      "line": 621,
+      "rule": "aws_elb_tls_policy",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+        "resource": "HttpsListener",
+        "property": "SslPolicy",
+        "classification": "classical_policy",
+        "value": "ELBSecurityPolicy-FS-1-2-Res-2019-08"
+      }
+    },
+    {
+      "path": "fargate/service-dedicated-alb.yaml",
+      "line": 613,
+      "rule": "aws_elb_certificate",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+        "resource": "HttpsListener",
+        "property": "Certificates",
+        "classification": "certificate_reference"
+      }
+    },
+    {
+      "path": "operations/terraform-state.yaml",
+      "line": 54,
+      "rule": "aws_s3_kms_custody",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::S3::Bucket",
+        "resource": "StateBucket",
+        "property": "BucketEncryption.ServerSideEncryptionConfiguration.ServerSideEncryptionByDefault.KMSMasterKeyID",
+        "classification": "custody_reference"
+      }
+    },
+    {
+      "path": "security/auth-proxy-ha-github-orga.yaml",
+      "line": 394,
+      "rule": "aws_elb_tls_policy",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+        "resource": "LoadBalancerListener",
+        "property": "SslPolicy",
+        "classification": "classical_policy",
+        "value": "ELBSecurityPolicy-FS-1-2-Res-2019-08"
+      }
+    },
+    {
+      "path": "security/auth-proxy-ha-github-orga.yaml",
+      "line": 386,
+      "rule": "aws_elb_certificate",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+        "resource": "LoadBalancerListener",
+        "property": "Certificates",
+        "classification": "certificate_reference"
+      }
+    },
+    {
+      "path": "security/kms-key.yaml",
+      "line": 102,
+      "rule": "aws_kms_key_spec",
+      "status": "unresolved",
+      "aws_iac": {
+        "resource_type": "AWS::KMS::Key",
+        "resource": "Key",
+        "property": "KeySpec",
+        "classification": "unresolved"
+      }
+    },
+    {
+      "path": "state/s3.yaml",
+      "line": 193,
+      "rule": "aws_s3_kms_custody",
+      "status": "unresolved",
+      "aws_iac": {
+        "resource_type": "AWS::S3::Bucket",
+        "resource": "Bucket",
+        "property": "BucketEncryption.ServerSideEncryptionConfiguration.ServerSideEncryptionByDefault.KMSMasterKeyID",
+        "classification": "unresolved"
+      }
+    },
+    {
+      "path": "static-website/static-website.yaml",
+      "line": 278,
+      "rule": "aws_cloudfront_viewer_policy",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::CloudFront::Distribution",
+        "resource": "CloudFrontDistribution",
+        "property": "DistributionConfig.ViewerCertificate.MinimumProtocolVersion",
+        "classification": "protocol_floor_only",
+        "value": "TLSv1.2_2025"
+      }
+    },
+    {
+      "path": "static-website/static-website.yaml",
+      "line": 276,
+      "rule": "aws_cloudfront_certificate",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::CloudFront::Distribution",
+        "resource": "CloudFrontDistribution",
+        "property": "DistributionConfig.ViewerCertificate.AcmCertificateArn",
+        "classification": "certificate_reference"
+      }
+    },
+    {
+      "path": "static-website/static-website.yaml",
+      "line": 277,
+      "rule": "aws_cloudfront_certificate",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::CloudFront::Distribution",
+        "resource": "CloudFrontDistribution",
+        "property": "DistributionConfig.ViewerCertificate.IamCertificateId",
+        "classification": "certificate_reference"
+      }
+    },
+    {
+      "path": "wordpress/wordpress-ha-aurora.yaml",
+      "line": 481,
+      "rule": "aws_elb_tls_policy",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+        "resource": "LoadBalancerListener",
+        "property": "SslPolicy",
+        "classification": "classical_policy",
+        "value": "ELBSecurityPolicy-FS-1-2-Res-2019-08"
+      }
+    },
+    {
+      "path": "wordpress/wordpress-ha-aurora.yaml",
+      "line": 479,
+      "rule": "aws_elb_certificate",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+        "resource": "LoadBalancerListener",
+        "property": "Certificates",
+        "classification": "certificate_reference"
+      }
+    },
+    {
+      "path": "wordpress/wordpress-ha-aurora.yaml",
+      "line": 1387,
+      "rule": "aws_cloudfront_viewer_policy",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::CloudFront::Distribution",
+        "resource": "CloudFrontDistribution",
+        "property": "DistributionConfig.ViewerCertificate.MinimumProtocolVersion",
+        "classification": "protocol_floor_only",
+        "value": "TLSv1.2_2025"
+      }
+    },
+    {
+      "path": "wordpress/wordpress-ha-aurora.yaml",
+      "line": 1385,
+      "rule": "aws_cloudfront_certificate",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::CloudFront::Distribution",
+        "resource": "CloudFrontDistribution",
+        "property": "DistributionConfig.ViewerCertificate.AcmCertificateArn",
+        "classification": "certificate_reference"
+      }
+    },
+    {
+      "path": "wordpress/wordpress-ha.yaml",
+      "line": 1510,
+      "rule": "aws_cloudfront_viewer_policy",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::CloudFront::Distribution",
+        "resource": "CloudFrontDistribution",
+        "property": "DistributionConfig.ViewerCertificate.MinimumProtocolVersion",
+        "classification": "protocol_floor_only",
+        "value": "TLSv1.2_2025"
+      }
+    },
+    {
+      "path": "wordpress/wordpress-ha.yaml",
+      "line": 1508,
+      "rule": "aws_cloudfront_certificate",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "AWS::CloudFront::Distribution",
+        "resource": "CloudFrontDistribution",
+        "property": "DistributionConfig.ViewerCertificate.AcmCertificateArn",
+        "classification": "certificate_reference"
+      }
+    }
+  ]
+}

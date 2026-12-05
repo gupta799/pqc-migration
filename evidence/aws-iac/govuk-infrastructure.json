@@ -1,0 +1,235 @@
+{
+  "repository": "alphagov/govuk-infrastructure",
+  "revision": "4a33b3eb3f94d35e8c5f5f3ec6cff1d6a457d10d",
+  "scope": "Full clean checkout; eligible files covered by the local inventory",
+  "coverage": {
+    "aws_iac_parsed": 21,
+    "candidates": 979,
+    "excluded_directories": 0,
+    "metadata_only": 1,
+    "scanned": 786,
+    "skipped_extension": 162,
+    "skipped_symlink": 30
+  },
+  "aws_iac_gaps": [],
+  "total_inventory_rows": 59,
+  "aws_iac_rows": 17,
+  "findings": [
+    {
+      "path": "terraform/deployments/cloudfront/main.tf",
+      "line": 269,
+      "rule": "aws_cloudfront_viewer_policy",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "aws_cloudfront_distribution",
+        "resource": "www_distribution",
+        "property": "viewer_certificate.minimum_protocol_version",
+        "classification": "protocol_floor_only",
+        "value": "TLSv1.2_2021"
+      }
+    },
+    {
+      "path": "terraform/deployments/cloudfront/main.tf",
+      "line": 267,
+      "rule": "aws_cloudfront_certificate",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "aws_cloudfront_distribution",
+        "resource": "www_distribution",
+        "property": "viewer_certificate.acm_certificate_arn",
+        "classification": "certificate_reference"
+      }
+    },
+    {
+      "path": "terraform/deployments/cloudfront/main.tf",
+      "line": 329,
+      "rule": "aws_cloudfront_viewer_policy",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "aws_cloudfront_distribution",
+        "resource": "assets_distribution",
+        "property": "viewer_certificate.minimum_protocol_version",
+        "classification": "protocol_floor_only",
+        "value": "TLSv1.2_2021"
+      }
+    },
+    {
+      "path": "terraform/deployments/cloudfront/main.tf",
+      "line": 327,
+      "rule": "aws_cloudfront_certificate",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "aws_cloudfront_distribution",
+        "resource": "assets_distribution",
+        "property": "viewer_certificate.acm_certificate_arn",
+        "classification": "certificate_reference"
+      }
+    },
+    {
+      "path": "terraform/deployments/cluster-infrastructure/main.tf",
+      "line": 295,
+      "rule": "aws_kms_key_spec",
+      "status": "implicit",
+      "aws_iac": {
+        "resource_type": "aws_kms_key",
+        "resource": "eks",
+        "property": "customer_master_key_spec",
+        "classification": "provider_default"
+      }
+    },
+    {
+      "path": "terraform/deployments/ecr/signing-key.tf",
+      "line": 4,
+      "rule": "aws_kms_key_spec",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "aws_kms_key",
+        "resource": "container_signing_key",
+        "property": "customer_master_key_spec",
+        "classification": "classical_asymmetric",
+        "key_usage": "SIGN_VERIFY",
+        "value": "RSA_4096"
+      }
+    },
+    {
+      "path": "terraform/deployments/govuk-publishing-infrastructure/amazonmq.tf",
+      "line": 103,
+      "rule": "aws_elb_tls_policy",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "aws_lb_listener",
+        "resource": "internal_https",
+        "property": "ssl_policy",
+        "classification": "classical_policy",
+        "value": "ELBSecurityPolicy-TLS-1-2-2017-01"
+      }
+    },
+    {
+      "path": "terraform/deployments/govuk-publishing-infrastructure/amazonmq.tf",
+      "line": 104,
+      "rule": "aws_elb_certificate",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "aws_lb_listener",
+        "resource": "internal_https",
+        "property": "certificate_arn",
+        "classification": "certificate_reference"
+      }
+    },
+    {
+      "path": "terraform/deployments/govuk-publishing-infrastructure/amazonmq.tf",
+      "line": 137,
+      "rule": "aws_elb_tls_policy",
+      "status": "implicit",
+      "aws_iac": {
+        "resource_type": "aws_lb_listener",
+        "resource": "internal_amqps",
+        "property": "ssl_policy",
+        "classification": "provider_default"
+      }
+    },
+    {
+      "path": "terraform/deployments/govuk-publishing-infrastructure/amazonmq.tf",
+      "line": 141,
+      "rule": "aws_elb_certificate",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "aws_lb_listener",
+        "resource": "internal_amqps",
+        "property": "certificate_arn",
+        "classification": "certificate_reference"
+      }
+    },
+    {
+      "path": "terraform/deployments/govuk-publishing-infrastructure/licensify_documentdb.tf",
+      "line": 42,
+      "rule": "aws_kms_key_spec",
+      "status": "implicit",
+      "aws_iac": {
+        "resource_type": "aws_kms_key",
+        "resource": "licensify_documentdb_kms_key",
+        "property": "customer_master_key_spec",
+        "classification": "provider_default",
+        "key_usage": "ENCRYPT_DECRYPT"
+      }
+    },
+    {
+      "path": "terraform/deployments/govuk-publishing-infrastructure/rds_parquet_exporter_kms.tf",
+      "line": 1,
+      "rule": "aws_kms_key_spec",
+      "status": "implicit",
+      "aws_iac": {
+        "resource_type": "aws_kms_key",
+        "resource": "rds_parquet_exporter",
+        "property": "customer_master_key_spec",
+        "classification": "provider_default",
+        "key_usage": "ENCRYPT_DECRYPT"
+      }
+    },
+    {
+      "path": "terraform/deployments/govuk-publishing-infrastructure/shared_documentdb.tf",
+      "line": 56,
+      "rule": "aws_kms_key_spec",
+      "status": "implicit",
+      "aws_iac": {
+        "resource_type": "aws_kms_key",
+        "resource": "shared_documentdb_kms_key",
+        "property": "customer_master_key_spec",
+        "classification": "provider_default",
+        "key_usage": "ENCRYPT_DECRYPT"
+      }
+    },
+    {
+      "path": "terraform/deployments/mobile-backend/signing-key.tf",
+      "line": 4,
+      "rule": "aws_kms_key_spec",
+      "status": "declared",
+      "aws_iac": {
+        "resource_type": "aws_kms_key",
+        "resource": "config_signing_key",
+        "property": "customer_master_key_spec",
+        "classification": "classical_asymmetric",
+        "key_usage": "SIGN_VERIFY",
+        "value": "ECC_NIST_P256"
+      }
+    },
+    {
+      "path": "terraform/deployments/neptune/kms.tf",
+      "line": 1,
+      "rule": "aws_kms_key_spec",
+      "status": "implicit",
+      "aws_iac": {
+        "resource_type": "aws_kms_key",
+        "resource": "neptune",
+        "property": "customer_master_key_spec",
+        "classification": "provider_default",
+        "key_usage": "ENCRYPT_DECRYPT"
+      }
+    },
+    {
+      "path": "terraform/deployments/rds/kms.tf",
+      "line": 1,
+      "rule": "aws_kms_key_spec",
+      "status": "implicit",
+      "aws_iac": {
+        "resource_type": "aws_kms_key",
+        "resource": "rds",
+        "property": "customer_master_key_spec",
+        "classification": "provider_default",
+        "key_usage": "ENCRYPT_DECRYPT"
+      }
+    },
+    {
+      "path": "terraform/tools/cluster-init/modules/eks/kms.tf",
+      "line": 1,
+      "rule": "aws_kms_key_spec",
+      "status": "implicit",
+      "aws_iac": {
+        "resource_type": "aws_kms_key",
+        "resource": "cluster",
+        "property": "customer_master_key_spec",
+        "classification": "provider_default"
+      }
+    }
+  ]
+}

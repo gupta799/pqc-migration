@@ -44,3 +44,5 @@ OpenSSL 3.5 group tuples are ordered with a slash. Use X25519MLKEM768/X25519 for
 - [NIST NCCoE PQC migration](https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc) and [FIPS 203–205 announcement](https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved)
 - [OpenSSL 3.5 TLS group support and selection](https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/)
 - [VVAH public source reviewed](https://github.com/visa/visa-vulnerability-agentic-harness/tree/2b4248bd0c91764b0f47ee9dd2f8d985e6ae04e5)
+
+Use the [AWS infrastructure guide](aws.md) for source-to-resource ownership, immutable key migration, and evidence from each managed TLS connection.

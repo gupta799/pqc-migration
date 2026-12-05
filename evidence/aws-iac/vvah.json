@@ -1,0 +1,40 @@
+{
+  "plugin": "pqc-migration",
+  "plugin_version": "1.1.0",
+  "vvah_version": "1.6.0",
+  "phase": "post_derivation",
+  "snapshot_fingerprint": "b34f47603386f19d329b0094d5c9fe8d0b3cefe39cd0cb2e71bacf96499a4f29",
+  "graph_nodes": 435,
+  "graph_edges": 1633,
+  "aws_iac_gaps": [],
+  "inventory_coverage": {
+    "aws_iac_parsed": 19,
+    "candidates": 197,
+    "excluded_directories": 0,
+    "scanned": 130,
+    "skipped_extension": 67
+  },
+  "inventory_candidates": 32,
+  "selected_candidates": 1,
+  "published_candidates": 1,
+  "truncated": false,
+  "findings": [
+    {
+      "aws_iac": {
+        "classification": "classical_policy",
+        "property": "SslPolicy",
+        "resource": "HttpsListener",
+        "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+        "value": "ELBSecurityPolicy-FS-1-2-Res-2019-08"
+      },
+      "id": "f31ae8bf0789b4307233bd60aa57eb69265fc789a8aba1575d979f16af466092",
+      "line": 280,
+      "ownership": "infrastructure_resource",
+      "path": "fargate/cluster.yaml",
+      "plugin": "pqc-migration",
+      "plugin_version": "1.1.0",
+      "rule": "aws_elb_tls_policy",
+      "status": "declared"
+    }
+  ]
+}

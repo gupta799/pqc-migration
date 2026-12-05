@@ -37,3 +37,5 @@ findings = graph.cypher("MATCH (f:PqcFinding) RETURN f.ruleId, f.sourceFile")
 ~~~
 
 This integration uses VVAH’s explicit graph-plugin registration. Stock VVAH 1.6’s full-scan CLI permits names on its built-in allowlist. The command above runs the graph plugin directly without model credentials. See [upstream graph plugin contract](https://github.com/visa/visa-vulnerability-agentic-harness/blob/2b4248bd0c91764b0f47ee9dd2f8d985e6ae04e5/vvaharness/context_graph_sdk/docs/plugins.md) and [upstream plugin loader](https://github.com/visa/visa-vulnerability-agentic-harness/blob/2b4248bd0c91764b0f47ee9dd2f8d985e6ae04e5/vvaharness/sdk/README.md).
+
+Infrastructure rows carry the declared AWS resource and property. VVAH marks their ownership as `infrastructure_resource`. Follow the resource references and validate the deployed boundary with its owner. To enable typed infrastructure findings, install the skill's `scripts/requirements-iac.txt` into the Python environment used for the graph run.

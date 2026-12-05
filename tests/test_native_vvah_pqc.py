@@ -63,6 +63,23 @@ class PqcEnricherTest(unittest.TestCase):
         self.assertEqual(config["rule"], "transport_group")
         self.assertEqual(config["ownership"], "no_enclosing_callable")
 
+    @unittest.skipUnless(importlib.util.find_spec("yaml"), "AWS IaC parsers are optional")
+    def test_compact_template_preserves_each_key_and_its_classification(self):
+        keys = {name: {"Type": "AWS::KMS::Key",
+                       "Properties": {"KeySpec": "RSA_3072", "KeyUsage": "SIGN_VERIFY"}}
+                for name in ("ReceiptSigning", "ArtifactSigning")}
+        (self.repo / "keys.json").write_text(json.dumps({"Resources": keys}))
+        report = self.run_plugin("--file", "keys.json", "--line", "1", "--trace")
+        findings = [row for row in report["findings"]
+                    if row.get("aws_iac", {}).get("property") == "KeySpec"]
+        self.assertEqual({row["aws_iac"]["resource"] for row in findings}, set(keys))
+        self.assertEqual(len({row["id"] for row in findings}), 2)
+        for row in findings:
+            self.assertEqual(row["ownership"], "infrastructure_resource")
+            self.assertEqual(row["aws_iac"]["classification"], "classical_asymmetric")
+            self.assertEqual(row["aws_iac"]["key_usage"], "SIGN_VERIFY")
+            self.assertNotIn("caller_paths", row)
+
     def test_candidate_limit_is_explicit(self):
         report = self.run_plugin("--max-findings", "1")
         self.assertGreater(report["selected_candidates"], 1)

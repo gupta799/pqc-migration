@@ -9,6 +9,8 @@ from collections import Counter
 from pathlib import Path
 
 from child_env import local_tool_environment
+from aws_iac import scan_aws_iac
+from k8s_ingress import scan_k8s_ingress
 
 RULES = {
     "hybrid_configuration": r"\b(?:X25519MLKEM768|SecP256r1MLKEM768|SecP384r1MLKEM1024)\b",
@@ -24,7 +26,7 @@ RULES = {
     "symmetric_or_hash": r"\b(?:AES[-_ ]?GCM|AES[-_ ]?256|AESGCM|HMAC|HmacSHA\d+|ChaCha20(?:Poly1305)?|SHA[-_ ]?(?:256|384|512))\b",
 }
 RULES = {name: re.compile(pattern, re.I) for name, pattern in RULES.items()}
-TEXT = set(".c .h .cpp .hpp .cc .cs .go .java .kt .rs .py .js .mjs .cjs .ts .tsx .rb .php .swift .scala .sh .ps1 .tf .tfvars .hcl .yaml .yml .json .toml .xml .conf .cnf .ini .cfg .properties .gradle .kts .lock .mod .sum .proto .txt".split())
+TEXT = set(".c .h .cpp .hpp .cc .cs .go .java .kt .rs .py .js .mjs .cjs .ts .tsx .rb .php .swift .scala .sh .ps1 .tf .tfvars .hcl .template .cfn .yaml .yml .json .toml .xml .conf .cnf .ini .cfg .properties .gradle .kts .lock .mod .sum .proto .txt".split())
 NAMES = {"dockerfile", "containerfile", "makefile", "jenkinsfile", "gemfile"}
 MANIFESTS = {"package.json", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "go.mod",
              "go.sum", "cargo.toml", "cargo.lock", "pyproject.toml", "uv.lock", "poetry.lock",
@@ -68,6 +70,7 @@ def inventory(root):
     scope, files, excluded = candidates(root)
     covered = Counter(candidates=len(files), excluded_directories=excluded)
     rows = []
+    iac_gaps = []
     for relative in files:
         path = root / relative
         ext, name = path.suffix.lower(), path.name.lower()
@@ -109,6 +112,13 @@ def inventory(root):
             covered["skipped_missing_or_unreadable"] += 1
             continue
         covered["scanned"] += 1
+        for family, scan in (("aws_iac", scan_aws_iac), ("k8s_ingress", scan_k8s_ingress)):
+            findings, status = scan(relative, content)
+            if status:
+                covered[f"{family}_{status}"] += 1
+                rows.extend(findings)
+                if status != "parsed":
+                    iac_gaps.append({"path": relative, "scanner": family, "reason": status})
         is_manifest = name in MANIFESTS or name.startswith(("requirements", "constraints"))
         for line_no, line in enumerate(content.splitlines(), 1):
             if not line.strip() or line.lstrip().startswith(("#", "//", "/*", "*", ";", "<!--")):
@@ -119,14 +129,19 @@ def inventory(root):
                 if pattern.search(line):
                     rows.append({"path": relative, "line": line_no, "rule": rule, "status": "candidate"})
     return {"schema_version": 1, "scope": scope, "coverage": dict(sorted(covered.items())),
-            "findings": rows, "claim": "heuristic static candidates only; runtime coverage unknown"}
+            "aws_iac_gaps": iac_gaps, "findings": rows, "claim": "heuristic static candidates only; runtime coverage unknown"}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repository")
+    parser.add_argument("--require-aws-iac", action="store_true",
+                        help="exit 2 if a candidate infrastructure file could not be parsed")
     args = parser.parse_args()
     try:
-        print(json.dumps(inventory(args.repository), indent=2))
+        report = inventory(args.repository)
+        print(json.dumps(report, indent=2))
+        if args.require_aws_iac and report["aws_iac_gaps"]:
+            parser.exit(2, "AWS IaC coverage incomplete. See aws_iac_gaps in the JSON report.\n")
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         parser.exit(2, f"Inventory incomplete: {exc}\n")

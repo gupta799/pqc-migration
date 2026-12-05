@@ -13,14 +13,14 @@ from vvah_callers import location
 
 
 PLUGIN_NAME = "pqc-migration"
-PLUGIN_VERSION = "1.0.0"
+PLUGIN_VERSION = "1.1.0"
 CALLABLE = {"Function", "Method", "Constructor"}
 MAX_FINDINGS = 1000
 FINDINGS_QUERY = """MATCH (f:PqcFinding)
 RETURN f.id AS id, f.sourceFile AS path, f.sourceLine AS line, f.ruleId AS rule,
        f.evidenceStatus AS status, f.ownership AS ownership,
-       f.pluginName AS plugin, f.pluginVersion AS plugin_version
-ORDER BY path, line, rule"""
+       f.pluginName AS plugin, f.pluginVersion AS plugin_version, f.awsIac AS aws_iac
+ORDER BY path, line, rule, id"""
 OWNERS_QUERY = """MATCH (s)-[:HAS_PQC_FINDING]->(f:PqcFinding)
 RETURN f.id AS finding, s.id AS symbol_id, s.name AS symbol,
        s.filePath AS file, s.startLine AS first"""
@@ -44,7 +44,7 @@ class PqcInventoryEnricher:
             if context.cancellation.is_cancelled or time.monotonic() >= context.deadline_monotonic:
                 raise TimeoutError("PQC inventory graph enrichment interrupted")
 
-        files = {r["path"] for r in self.findings if r["line"] is not None}
+        files = {r["path"] for r in self.findings if r["line"] is not None and "aws_iac" not in r}
         symbols = defaultdict(list)
         for node in context.graph.nodes:
             check_deadline()
@@ -58,25 +58,39 @@ class PqcInventoryEnricher:
 
         project = context.project.project_id
         nodes, edges = [], []
+        iac_occurrences = defaultdict(int)
         for record in self.findings:
             check_deadline()
             path, line, rule = record["path"], record["line"], record["rule"]
             owners = []
-            if line is not None:
+            iac = record.get("aws_iac")
+            if line is not None and iac is None:
                 owners = [(last - first, symbol) for first, last, symbol in symbols[path]
                           if first <= line - 1 <= last]
             owners.sort()
-            if not owners:
+            if iac is not None:
+                ownership = "infrastructure_resource"
+            elif not owners:
                 ownership = "no_enclosing_callable"
             elif len(owners) > 1 and owners[0][0] == owners[1][0]:
                 ownership = "ambiguous_enclosing_callable"
             else:
                 ownership = "mapped"
-            key = json.dumps([path, line, rule], ensure_ascii=True, separators=(",", ":"))
+            identity = [path, line, rule]
+            props = {"sourceFile": path, "sourceLine": line or 0, "ruleId": rule,
+                     "evidenceStatus": record["status"], "ownership": ownership}
+            if iac is not None:
+                identity.extend([iac["resource_type"], iac["resource"], iac["property"]])
+                # In a compact List even repeated, unnamed IaC items can share a line.
+                coordinate = tuple(identity)
+                iac_occurrences[coordinate] += 1
+                if iac_occurrences[coordinate] > 1:
+                    identity.append(iac_occurrences[coordinate])
+                fields = ("resource_type", "resource", "property", "classification", "value", "key_usage", "control")
+                props["awsIac"] = {k: iac[k] for k in fields if k in iac}
+            key = json.dumps(identity, ensure_ascii=True, separators=(",", ":"))
             local_id = "pqc:finding:" + hashlib.sha256(key.encode()).hexdigest()
-            props = freeze_properties({"sourceFile": path, "sourceLine": line or 0, "ruleId": rule,
-                                       "evidenceStatus": record["status"], "ownership": ownership})
-            finding = GraphNode(project, local_id, ("PqcFinding",), props)
+            finding = GraphNode(project, local_id, ("PqcFinding",), freeze_properties(props))
             nodes.append(finding)
             if ownership == "mapped":
                 edges.append(GraphEdge(project, owners[0][1], "HAS_PQC_FINDING", finding.id))
@@ -101,6 +115,8 @@ def read_findings(graph, expected, trace, depth):
     paths = {}
     for row in rows:
         row["line"] = row["line"] or None
+        if row.get("aws_iac") is None:
+            row.pop("aws_iac", None)
         if row["ownership"] != "mapped":
             continue
         owner = owners[row["id"]]
@@ -150,6 +166,7 @@ def analyze(repo, file=None, line=None, trace=False, depth=3, limit=500):
     return {"plugin": PLUGIN_NAME, "plugin_version": PLUGIN_VERSION, "vvah_version": vvaharness.__version__,
             "phase": "post_derivation", "snapshot_fingerprint": snapshot.fingerprint,
             "graph_nodes": snapshot.node_count, "graph_edges": snapshot.edge_count,
+            "aws_iac_gaps": report["aws_iac_gaps"],
             "inventory_coverage": report["coverage"], "inventory_candidates": len(report["findings"]),
             "selected_candidates": len(selected), "published_candidates": len(rows),
             "truncated": len(selected) > limit, "findings": rows}

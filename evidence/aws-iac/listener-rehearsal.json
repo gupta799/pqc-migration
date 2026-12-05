@@ -1,0 +1,34 @@
+{
+  "repository": "widdix/aws-cf-templates",
+  "revision": "25d193a7bfba38e5e3a79bf980b4fc6de39684ae",
+  "scope": "Disposable copy of one CloudFormation template. No AWS resources were deployed.",
+  "before": {
+    "path": "fargate/cluster.yaml",
+    "line": 280,
+    "rule": "aws_elb_tls_policy",
+    "status": "declared",
+    "aws_iac": {
+      "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+      "resource": "HttpsListener",
+      "property": "SslPolicy",
+      "classification": "classical_policy",
+      "value": "ELBSecurityPolicy-FS-1-2-Res-2019-08"
+    }
+  },
+  "after": {
+    "path": "fargate/cluster.yaml",
+    "line": 280,
+    "rule": "aws_elb_tls_policy",
+    "status": "declared",
+    "aws_iac": {
+      "resource_type": "AWS::ElasticLoadBalancingV2::Listener",
+      "resource": "HttpsListener",
+      "property": "SslPolicy",
+      "classification": "pq_capable_policy",
+      "value": "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
+    }
+  },
+  "other_aws_rows_verified_equal_in_template": 1,
+  "configuration_result": "EXPECTED_SINGLE_POLICY_CHANGE",
+  "deployment_result": "NOT_VALIDATED"
+}

@@ -1,4 +1,4 @@
 interface:
   display_name: "PQC Migration"
-  short_description: "Inventory crypto, migrate TLS, and verify the result"
-  default_prompt: "Use $migrate-post-quantum to inventory crypto, migrate one protocol boundary, and show verification evidence."
+  short_description: "Inventory AWS and application crypto, verify migrations"
+  default_prompt: "Use $migrate-post-quantum to inventory application and AWS crypto, select one boundary to migrate, and show verification evidence."
