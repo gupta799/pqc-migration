@@ -1,6 +1,6 @@
 # PQC Migration Harness — recorded validation
 
-**Result** — 8 tests passed. The strict and transition policy gates both passed actual libssl TLS handshakes on OpenSSL 3.5.9. The unmodified baseline failed the strict gate as expected.
+**TLS and inventory suite** — 8 tests passed. The strict and transition policy gates both passed actual libssl TLS handshakes on OpenSSL 3.5.9. The unmodified baseline failed the strict gate as expected.
 
 | Peer | Classical baseline | Strict hybrid | Hybrid transition |
 | --- | --- | --- | --- |
@@ -21,6 +21,12 @@ Raw evidence includes the policy file SHA-256, the runtime library version, nego
 - [Transition diff](transition.patch) and [transition result](transition.json)
 - [Single-tuple regression fails transition gate](same-tuple-negative.json)
 - [Unit and integration test log](tests.txt)
+
+## VVAH caller mapping
+
+Two additional integration tests exercised VVAH 1.6.0's Context Graph SDK and embedded ArcadeDB backend. Starting with the inventory's `SSLContext` match on line 5 of a payment fixture, VVAH resolved the call chain `submit_payment → open_gateway → configure_transport`. The module-level import produced `no_enclosing_callable`. The combined run exercised all 10 tests.
+
+[Graph result](vvah-callers.json) · [Combined test run](tests-with-vvah.txt)
 
 The inventory also ran against the public VVAH checkout at commit 2b4248bd0c91764b0f47ee9dd2f8d985e6ae04e5. It scanned 991 of 1,076 Git-listed candidates (85 outside supported file types) and reported 247 heuristic matches. These are neither confirmed vulnerabilities nor a complete cryptographic inventory. No VVAH model, attack, or remediation stages ran.
 

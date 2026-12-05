@@ -17,7 +17,21 @@ Record each confirmed boundary with file:line, component, owner, primitive and r
 
 ## VVAH fit
 
-S0's deterministic seed and S11's load-bearing validation gates inspire this design. It does not invoke VVAH's vulnerability or agent stages. If the upstream SDK is already available and approved, use its public `Workspace` and `CodeGraph.impact` API on a local checkout, following that version's docs. Trace upstream CALLS/IMPORTS into custom crypto wrappers and downstream DEPENDS_ON/USES from each caller; record symbol, path, and graph version. The SDK uses zero-based symbol lines, while inventory lines start at one. Confirm paths against code and deployed config. Graph enrichment is optional and is not a runtime gate. No SDK dependency, model calls, or provider uploads are needed for the scripts.
+The discovery step can run VVAH 1.6’s local Context Graph SDK. From a VVAH-enabled Python environment, pass a source finding’s repository-relative file and one-based line number to the adapter:
+
+~~~sh
+python3 <skill>/scripts/vvah_callers.py <repo> --file payments.py --line 5 --depth 3
+~~~
+
+The adapter builds an embedded graph in a temporary directory, finds the innermost callable whose source range includes the finding, and calls `CodeGraph.impact` on upstream `CALLS` edges. JSON contains the SDK version, snapshot fingerprint, and file/line anchors for callers. Graph lookups use bound query parameters. The skill converts SDK zero-based ranges back to the inventory's one-based numbering. A module-level import returns `no_enclosing_callable`; ambiguous ownership is reported separately. An empty caller list means the analyzed graph resolved no incoming calls within the requested depth. Trace dynamic dispatch, external consumers, and infrastructure boundaries using build/deployment evidence.
+
+Use an existing VVAH 1.6 installation, or install the reviewed upstream revision in an isolated environment on a supported platform:
+
+~~~sh
+python3 -m pip install 'git+https://github.com/visa/visa-vulnerability-agentic-harness.git@2b4248bd0c91764b0f47ee9dd2f8d985e6ae04e5'
+~~~
+
+The optional integration test uses the actual VVAH SDK, its pinned Tree-sitter packages, and embedded ArcadeDB. From the harness repository root, run `python3 -m unittest discover -s tests -p test_vvah_callers.py -v` with that environment. Inventory, migration and handshake verification can also run independently of the graph.
 
 ## Transition policy
 
