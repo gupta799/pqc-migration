@@ -1,6 +1,6 @@
 {
   "name": "pqc-migration",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Inventory cryptographic dependencies, trace application callers with VVAH, and validate hybrid TLS migration with measured OpenSSL handshakes.",
   "author": {
     "name": "Jaiydev Gupta",
@@ -15,6 +15,6 @@
     "VVAH"
   ],
   "displayName": "PQC Migration",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "license": "Apache-2.0"
 }

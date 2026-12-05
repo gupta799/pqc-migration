@@ -11,6 +11,8 @@ import tempfile
 import sys
 from pathlib import Path
 
+from child_env import local_tool_environment
+
 HYBRID = "X25519MLKEM768"
 CLASSICAL = "X25519"
 MODES = {"strict": HYBRID, "transition": HYBRID + "/" + CLASSICAL, "baseline": CLASSICAL}
@@ -104,8 +106,7 @@ def atomic_write(file, raw, updated):
 
 
 def ssl_environment(config):
-    return dict(CURRENT_ENV, OPENSSL_CONF=str(config), OPENSSL_CONF_INCLUDE="")
-CURRENT_ENV = {k: v for k, v in os.environ.items() if not k.startswith(("OPENSSL_", "SSL_CERT_", "PYTHON", "LD_PRELOAD", "DYLD_"))}
+    return dict(local_tool_environment(), OPENSSL_CONF=str(config), OPENSSL_CONF_INCLUDE="")
 
 
 def openssl(args, env, **kwargs):
@@ -144,7 +145,7 @@ def verify(raw, profile, mode):
         worker = Path(__file__).with_name("tls_memory.py")
         requests = [dict(tls=tls, offered=offered, hostname=hostname)
                     for _, tls, offered, hostname, _, _ in cases]
-        probe = subprocess.run([sys.executable, str(worker), profile, cert, key],
+        probe = subprocess.run([sys.executable, "-I", str(worker), profile, cert, key],
                                env=ssl_environment(config), input=json.dumps(requests),
                                text=True, capture_output=True, timeout=30)
         if probe.returncode:

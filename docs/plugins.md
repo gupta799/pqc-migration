@@ -24,7 +24,7 @@ Start a new Codex session in the target repository and ask it to use the PQC Mig
 
 ## Local execution
 
-The skill runs in a workspace with a checked-out repository and Python. The core inventory requires Python 3.10+. The live TLS checks require a discoverable OpenSSL 3.5+ shared library with hybrid group support and its CLI. VVAH adapters require the [documented graph environment](../.agents/skills/migrate-post-quantum/references/vvah-plugin.md). The plugin managers install the skill and its scripts. Set up these runtime dependencies separately.
+The skill runs in a workspace with a checked-out repository and Python. The core inventory requires Python 3.10+. The live TLS checks require a discoverable OpenSSL 3.5+ shared library with hybrid group support and its CLI. VVAH adapters require the [documented graph environment](../.agents/skills/migrate-post-quantum/references/vvah-plugin.md). The inventory and TLS tools pass only executable lookup, temporary-directory, and operating-system settings to their local subprocesses. The TLS probe uses its own OpenSSL configuration. The plugin managers install the skill and its scripts. Set up these runtime dependencies separately.
 
 ## Distribution and replay
 
@@ -36,4 +36,4 @@ python3 -m unittest discover -s tests -p test_packaging.py -v
 python3 tools/smoke_hosts.py
 ~~~
 
-The reviewer archive is [pqc-migration-0.2.0.zip](../release/pqc-migration-0.2.0.zip). It contains the plugin manifests, README, license, icon, and complete skill. For authenticated directory review, submit the repository with plugin subdirectory `.agents` in [Anthropic’s plugin directory](https://claude.ai/directory/manage), or upload the archive through [OpenAI’s skills-only plugin submission flow](https://developers.openai.com/plugins/deploy/submission). Each directory manages its own review and listing.
+The reviewer archive is [pqc-migration-0.2.1.zip](../release/pqc-migration-0.2.1.zip). It contains the plugin manifests, README, license, icon, and complete skill. For authenticated directory review, submit the repository with plugin subdirectory `.agents` in [Anthropic’s plugin directory](https://claude.ai/directory/manage), or upload the archive through [OpenAI’s skills-only plugin submission flow](https://developers.openai.com/plugins/deploy/submission). Each directory manages its own review and listing.

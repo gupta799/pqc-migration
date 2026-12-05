@@ -1,5 +1,7 @@
 # PQC Migration — recorded validation
 
+Version 0.2.1 passed all **17 tests** with the VVAH runtime present. The release includes tests for the native graph plugin, both packaging formats, child-process environment handling, the source inventory, and TLS negotiation. [Release test log](release-tests.txt) · [Host installation evidence](plugin-hosts.json)
+
 **TLS and inventory suite** — 8 tests passed. The strict and transition policy gates both passed actual libssl TLS handshakes on OpenSSL 3.5.9. The unmodified baseline failed the strict gate as expected.
 
 | Peer | Classical baseline | Strict hybrid | Hybrid transition |

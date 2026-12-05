@@ -12,7 +12,7 @@ PACKAGE = ROOT / ".agents"
 def package_files():
     files = [
         PACKAGE / "plugin.json", PACKAGE / ".codex-plugin/plugin.json",
-        PACKAGE / ".claude-plugin/plugin.json", PACKAGE / "README.md",
+        PACKAGE / ".claude-plugin/plugin.json", PACKAGE / ".claude-plugin/icon.png", PACKAGE / "README.md",
     ]
     for folder in ("assets", "skills"):
         for path in sorted((PACKAGE / folder).rglob("*")):

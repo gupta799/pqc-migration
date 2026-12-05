@@ -3,7 +3,7 @@
   "source_type": "local marketplace",
   "claude_code": {
     "version": "2.1.337 (Claude Code)",
-    "plugin_version": "0.2.0",
+    "plugin_version": "0.2.1",
     "enabled": true,
     "installed_skill": "migrate-post-quantum",
     "inventory_rules": [
@@ -15,7 +15,7 @@
   },
   "codex": {
     "version": "codex-cli 0.172.0-alpha.2",
-    "plugin_version": "0.2.0",
+    "plugin_version": "0.2.1",
     "enabled": true,
     "installed_skill": "migrate-post-quantum",
     "inventory_rules": [

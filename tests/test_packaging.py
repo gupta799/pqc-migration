@@ -36,7 +36,9 @@ class PluginPackaging(unittest.TestCase):
             with ZipFile(dest) as archive:
                 self.assertIsNone(archive.testzip())
                 self.assertIn(".claude-plugin/plugin.json", archive.namelist())
-                self.assertIn("assets/icon.png", archive.namelist())
+                icon = json.loads(archive.read(".claude-plugin/plugin.json"))["icon"].removeprefix("./")
+                self.assertEqual(icon, ".claude-plugin/icon.png")
+                self.assertEqual(archive.read(icon), archive.read("assets/icon.png"))
                 self.assertNotIn("plugins/marketplace.json", archive.namelist())
                 self.assertFalse(any("__pycache__" in f for f in archive.namelist()))
                 archive.extractall(work / "extracted")

@@ -8,6 +8,8 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
+from child_env import local_tool_environment
+
 RULES = {
     "hybrid_configuration": r"\b(?:X25519MLKEM768|SecP256r1MLKEM768|SecP384r1MLKEM1024)\b",
     "pqc_primitive": r"\b(?:ML[-_]?KEM(?:[-_]?(?:512|768|1024))?|ML[-_]?DSA(?:[-_]?(?:44|65|87))?|SLH[-_]?DSA)\b",
@@ -36,8 +38,9 @@ LIMIT = 1024 * 1024
 
 
 def candidates(root):
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    git = ["git", "-C", str(root)]
+    env = dict(local_tool_environment(), GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+               GIT_TERMINAL_PROMPT="0", GIT_OPTIONAL_LOCKS="0")
+    git = ["git", "-c", "core.fsmonitor=false", "-C", str(root)]
     try:
         top = subprocess.run(git + ["rev-parse", "--show-toplevel"],
                              capture_output=True, text=True, timeout=10, env=env)
