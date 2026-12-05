@@ -1,0 +1,4 @@
+interface:
+  display_name: "PQC Migration Harness"
+  short_description: "Inventory crypto, migrate TLS, and verify the result"
+  default_prompt: "Use $migrate-post-quantum to inventory crypto, migrate one protocol boundary, and show verification evidence."

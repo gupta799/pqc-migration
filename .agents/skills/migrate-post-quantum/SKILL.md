@@ -1,0 +1,16 @@
+---
+name: migrate-post-quantum
+description: Inventory cryptographic dependencies, prioritize quantum exposure, migrate a specific boundary to post-quantum cryptography (PQC), and validate changes with runtime evidence. Use for PQC readiness, hybrid TLS 1.3, ML-KEM, crypto agility, and planning migrations for PKI, signatures, KMS, HSM, or payments integrations.
+---
+
+# PQC Migration Harness
+
+Use three independent stages. A static finding is a candidate, a patch is a proposal, and a passing local gate is evidence only for the named boundary.
+
+1. **Discover.** Run `python3 <skill>/scripts/inventory.py <repo> > inventory.json` (write results outside the target tree). Review findings and scan coverage. Resolve each important match to actual runtime use, its owner, and the peer that must interoperate. Identify TLS termination and re-encryption separately. Walk from source/config to client, load balancer, sidecar, service, KMS/HSM, CA and vendor as applicable. Prioritize exposure and confidentiality lifetime, plus signature trust/rotation lead time. See [the migration matrix and evidence contract](references/migration.md). If available, use only VVAH's local Context Graph SDK to trace wrappers and callers, as described there.
+2. **Remediate one boundary.** Check provider version, protocol group, cryptographic-module requirements, peer support, rollback, and monitoring before changing anything. For a simple repository-owned OpenSSL 3.5+ TLS policy containing explicit `MinProtocol` and `Groups`, use:
+   `python3 <skill>/scripts/hybrid_tls.py plan <config> --section <section> --mode strict`.
+   Review the diff, confirm this exact section configures the actual endpoint, then use the same command with `apply` if an edit was requested. Strict accepts only `X25519MLKEM768`. Use `--mode transition` only for a deliberately approved, observable classical fallback, with an owner and expiry. For other runtimes, verify supported controls from that runtime's official documentation and make a scoped patch only when justified. Do not bulk rewrite primitives or invent a protocol or KEM combiner.
+3. **Validate independently of the patch.** Run `python3 <skill>/scripts/hybrid_tls.py verify <config> --section <section> --mode strict` (or `transition`). This exercises the exact file and named SSL profile in a fresh OpenSSL process over connected in-memory TLS endpoints. Require authenticated hybrid TLS 1.3, correct behavior for classical-only and mixed peers (including those that send a classical key share first), TLS 1.2 rejection, and wrong-hostname rejection. A missing/failed/not-run check is NOT VALIDATED. For the target application, also run its real integration tests and collect negotiation evidence at its actual non-production termination points with representative peers. Do not count a fixture or a synthetic probe as deployment evidence.
+
+Report the observed result, exact scope, remaining unsupported/unknown boundaries, and linked evidence. Say LOCAL POLICY VALIDATED only for a passing gate. Mark the actual deployment NOT VALIDATED when real endpoint, partner, performance, or rollout evidence is missing. Never equate hybrid key establishment with PQ certificate authentication, or readiness with certification.

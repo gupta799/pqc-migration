@@ -1,0 +1,11 @@
+openssl_conf = initialization
+
+[initialization]
+ssl_conf = profiles
+
+[profiles]
+service = service_tls
+
+[service_tls]
+MinProtocol = TLSv1.3
+Groups = X25519
